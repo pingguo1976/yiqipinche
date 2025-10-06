@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菏泽技师学院周末拼车 - 乡镇往返专线</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .route-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        select, input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, input:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .rides-list {
+            margin-top: 30px;
+        }
+        
+        .ride-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .ride-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .ride-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .route {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        .time {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .driver-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .seats {
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        
+        .price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .contact-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .vehicle-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        
+        .vehicle-type {
+            font-weight: bold;
+            color: #856404;
+        }
+        
+        .tab-container {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid #3498db;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 菏泽技师学院周末拼车</h1>
+            <p>泰山路菏泽技师学院 ⇌ 各县区乡镇 安全便捷 周末往返</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="route-info">
+                <strong>📌 服务路线：</strong>菏泽技师学院 ↔ 牡丹区 ↔ 曹县 ↔ 郓城 ↔ 成武 ↔ 鄄城 ↔ 东明 ↔ 定陶 ↔ 单县 ↔ 巨野
+            </div>
+            
+            <div class="tab-container">
+                <div class="tab active" onclick="switchTab('publish')">发布行程</div>
+                <div class="tab" onclick="switchTab('find')">查找拼车</div>
+                <div class="tab" onclick="switchTab('vehicles')">车辆资源</div>
+            </div>
+            
+            <div id="publish" class="tab-content active">
+                <div id="successMessage" class="success-message hidden">
+                    拼车信息发布成功！其他同学可以看到您的行程啦！
+                </div>
+                
+                <form id="rideForm">
+                    <div class="form-group">
+                        <label for="direction">🚦 行程方向</label>
+                        <select id="direction" required>
+                            <option value="">请选择行程方向</option>
+                            <option value="home">周末离校 → 回家（学院到各县区）</option>
+                            <option value="school">周末返校 → 学院（各县区到学院）</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="county">📍 目的地县区</label>
+                        <select id="county" required>
+                            <option value="">请选择目的地</option>
+                            <option value="mudan">牡丹区</option>
+                            <option value="cao">曹县</option>
+                            <option value="yun">郓城</option>
+                            <option value="cheng">成武</option>
+                            <option value="juan">鄄城</option>
+                            <option value="dong">东明</option>
+                            <option value="ding">定陶</option>
+                            <option value="shan">单县</option>
+                            <option value="ju">巨野</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="town">🏠 具体乡镇/街道</label>
+                        <input type="text" id="town" placeholder="例如：曹县青岗集镇、牡丹区吴店镇等" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="datetime">⏰ 出发时间</label>
+                        <input type="datetime-local" id="datetime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="seats">💺 可用座位数</label>
+                        <select id="seats" required>
+                            <option value="1">1个座位</option>
+                            <option value="2">2个座位</option>
+                            <option value="3">3个座位</option>
+                            <option value="4">4个座位</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">💰 人均费用（元）</label>
+                        <input type="number" id="price" placeholder="请输入人均拼车费用" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact">📞 联系方式</label>
+                        <input type="text" id="contact" placeholder="请输入手机号或微信" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">📝 补充说明</label>
+                        <textarea id="notes" rows="3" placeholder="车辆信息、特殊要求等"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">发布拼车信息</button>
+                </form>
+            </div>
+            
+            <div id="find" class="tab-content">
+                <div class="rides-list">
+                    <h3>📋 最新拼车信息</h3>
+                    <div id="ridesContainer">
+                        <!-- 拼车信息将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div id="vehicles" class="tab-content">
+                <h3>🚘 可用车辆资源</h3>
+                <p>以下是我们合作的车辆资源，可提供包车、拼车服务：</p>
+                
+                <div class="vehicle-info">
+                    <div class="vehicle-type">正规网约车 (4座)</div>
+                    <div>车型：舒适型轿车</div>
+                    <div>特点：双证齐全，正规合规</div>
+                    <div>联系方式: 13353819642 (微信同号) :cite[1]</div>
+                </div>
+                
+                <div class="vehicle-info">
+                    <div class="vehicle-type">五座商务快车 (4座)</div>
+                    <div>车型：商务车</div>
+                    <div>特点：新车老师傅，安全第一，诚信约车</div>
+                    <div>联系方式: 18212268255 :cite[4]</div>
+                </div>
+                
+                <div class="vehicle-info">
+                    <div class="vehicle-type">私家顺风车 (3座)</div>
+                    <div>车型：舒适型轿车</div>
+                    <div>特点：顺路可接送，灵活方便</div>
+                    <div>联系方式: 13632584965 :cite[10]</div>
+                </div>
+                
+                <div class="vehicle-info">
+                    <div class="vehicle-type">丰田考斯特 (12-20座)</div>
+                    <div>车型：中巴车</div>
+                    <div>特点：适合团体出行，旅游、商务、团建定制</div>
+                    <div>联系方式: 13730861775 :cite[7]</div>
+                </div>
+                
+                <div class="vehicle-info">
+                    <div class="vehicle-type">奔驰商务车 (7-9座)</div>
+                    <div>车型：豪华商务车</div>
+                    <div>特点：舒适度高，适合商务出行</div>
+                    <div>联系方式: 13730861775 :cite[7]</div>
+                </div>
+                
+                <div class="vehicle-info">
+                    <div class="vehicle-type">别克GL8 (7座)</div>
+                    <div>车型：MPV商务车</div>
+                    <div>特点：空间宽敞，乘坐舒适</div>
+                    <div>联系方式: 13730861775 :cite[7]</div>
+                </div>
+                
+                <div class="vehicle-info">
+                    <div class="vehicle-type">大巴车 (23-55座)</div>
+                    <div>车型：大型客车</div>
+                    <div>特点：适合班级、社团大型活动</div>
+                    <div>联系方式: 13730861775 :cite[7]</div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #e8f4fd; border-radius: 8px;">
+                    <h4>使用提示：</h4>
+                    <p>1. 联系时请说明是在"菏泽技师学院拼车平台"看到的信息</p>
+                    <p>2. 建议提前预约，特别是周末高峰期</p>
+                    <p>3. 包车服务可开具发票，适合班级或社团活动</p>
+                    <p>4. 拼车请注意安全，确认车辆信息和司机身份</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 示例拼车数据
+        const sampleRides = [
+            {
+                id: 1,
+                direction: 'home',
+                county: '曹县',
+                town: '青岗集镇',
+                datetime: '2024-01-20 16:30',
+                seats: 3,
+                price: 25,
+                contact: '138****5678',
+                notes: '白色SUV，可放行李',
+                driver: '张同学'
+            },
+            {
+                id: 2,
+                direction: 'school',
+                county: '牡丹区',
+                town: '吴店镇',
+                datetime: '2024-01-21 14:00',
+                seats: 2,
+                price: 15,
+                contact: '139****1234',
+                notes: '周日返校，途经学院路',
+                driver: '李同学'
+            },
+            {
+                id: 3,
+                direction: 'home',
+                county: '单县',
+                town: '浮岗镇',
+                datetime: '2024-01-20 17:00',
+                seats: 4,
+                price: 35,
+                contact: '137****8765',
+                notes: '新车，空间宽敞',
+                driver: '王同学'
+            }
+        ];
+
+        // 初始化函数
+        function init() {
+            displayRides();
+            setupEventListeners();
+            setDefaultDateTime();
+        }
+
+        // 显示拼车信息
+        function displayRides() {
+            const container = document.getElementById('ridesContainer');
+            container.innerHTML = '';
+
+            sampleRides.forEach(ride => {
+                const rideCard = document.createElement('div');
+                rideCard.className = 'ride-card';
+                
+                const directionIcon = ride.direction === 'home' ? '🏠 回家' : '🏫 返校';
+                const directionText = ride.direction === 'home' ? 
+                    `菏泽技师学院 → ${ride.county}${ride.town}` : 
+                    `${ride.county}${ride.town} → 菏泽技师学院`;
+
+                rideCard.innerHTML = `
+                    <div class="ride-header">
+                        <div class="route">${directionIcon} ${directionText}</div>
+                        <div class="time">${ride.datetime}</div>
+                    </div>
+                    <div class="driver-info">
+                        <div class="avatar">${ride.driver.charAt(0)}</div>
+                        <div>
+                            <div><strong>${ride.driver}</strong></div>
+                            <div class="seats">剩余 ${ride.seats} 座</div>
+                        </div>
+                        <div class="price" style="margin-left: auto;">¥${ride.price}</div>
+                    </div>
+                    <div style="margin: 10px 0; color: #666;">${ride.notes}</div>
+                    <button class="contact-btn" onclick="contactDriver('${ride.contact}')">
+                        📞 联系车主
+                    </button>
+                `;
+                
+                container.appendChild(rideCard);
+            });
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            document.getElementById('rideForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                publishRide();
+            });
+        }
+
+        // 设置默认时间（下一个周五下午）
+        function setDefaultDateTime() {
+            const now = new Date();
+            const daysUntilFriday = (5 - now.getDay() + 7) % 7;
+            const nextFriday = new Date(now);
+            nextFriday.setDate(now.getDate() + (daysUntilFriday === 0 ? 7 : daysUntilFriday));
+            nextFriday.setHours(16, 30, 0, 0);
+            
+            document.getElementById('datetime').value = nextFriday.toISOString().slice(0, 16);
+        }
+
+        // 发布拼车信息
+        function publishRide() {
+            const direction = document.getElementById('direction').value;
+            const county = document.getElementById('county').options[document.getElementById('county').selectedIndex].text;
+            const town = document.getElementById('town').value;
+            const datetime = document.getElementById('datetime').value;
+            const seats = document.getElementById('seats').value;
+            const price = document.getElementById('price').value;
+            const contact = document.getElementById('contact').value;
+            const notes = document.getElementById('notes').value;
+
+            // 显示成功消息
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.remove('hidden');
+            
+            // 清空表单
+            document.getElementById('rideForm').reset();
+            setDefaultDateTime();
+            
+            // 3秒后隐藏成功消息
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 联系车主函数
+        function contactDriver(contact) {
+            alert(`联系方式：${contact}\n\n请遵守拼车礼仪，注意安全！`);
+        }
+
+        // 切换标签页
+        function switchTab(tabName) {
+            // 隐藏所有标签内容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 移除所有标签的active类
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 显示选中的标签内容
+            document.getElementById(tabName).classList.add('active');
+            
+            // 设置选中的标签为active
+            event.currentTarget.classList.add('active');
+            
+            // 如果是查找拼车标签，刷新拼车信息
+            if (tabName === 'find') {
+                displayRides();
+            }
+        }
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
